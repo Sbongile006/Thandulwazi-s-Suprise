@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hey You 😏🎉</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(45deg, #ff4e50, #fc913a, #f9d423, #e1f5c4);
+    color: white;
+}
+
+.page {
+    display: none;
+    padding: 40px;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yesBtn { background: limegreen; }
+
+#noBtn {
+    background: red;
+    position: absolute;
+}
+
+img {
+    width: 200px;
+    border-radius: 15px;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: pink;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* MAGIC PHOTOS */
+#photoMagic img {
+    position: absolute;
+    width: 120px;
+    border-radius: 15px;
+    opacity: 0;
+    animation: floatMagic 10s linear infinite, fadeIn 2s forwards;
+    box-shadow: 0 0 20px white;
+}
+
+@keyframes floatMagic {
+    from { transform: translateY(100vh) rotate(0deg); }
+    to { transform: translateY(-10vh) rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="wavemusic.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1 id="typing"></h1>
+    <button onclick="nextPage()">Continue 😌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>Promise Me Something 😌💖</h1>
+
+    <p>
+        You HAVE to watch this 🎬<br>
+        and listen to this 🎵<br><br>
+        THEN come back and tell me about it 😏
+    </p>
+
+    <p>
+        🎬 <a href="https://www.lookmovie2.to/movies/play/1699917692-sneakerella-2022" target="_blank">Movie</a><br>
+        🎵 <a href="https://music.youtube.com/watch?v=szkdC64DaTQ&si=8n1NxsLyH79YDxeH" target="_blank">Song</a>
+    </p>
+
+    <p>Do you promise? (I Dare You TO PICK NO) 🤨</p>
+
+    <button id="yesBtn" onclick="loading()">YES 😇</button>
+    <button id="noBtn">NO 😈</button>
+</div>
+
+<!-- LOADING -->
+<div class="page" id="loadingPage">
+    <h1>Loading surprise... 👀🎁</h1>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page" id="page3">
+    <h1>🎂 HAPPY BIRTHDAY THANDULWAZI 🎉</h1>
+    <p id="message"></p>
+
+    <div id="photoMagic"></div>
+
+    <br>
+    <button onclick="funny()">😂 Don’t click this</button>
+    <div id="extra"></div>
+</div>
+
+<script>
+// Typing intro
+let text = "HEY YOU 😏🎉 I have something important...";
+let i = 0;
+function type() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 50);
+    }
+}
+type();
+
+// Music
+document.body.addEventListener("click", () => {
+    document.getElementById("music").play();
+}, { once: true });
+
+// Pages
+function nextPage() {
+    switchPage("page1", "page2");
+}
+
+function switchPage(from, to) {
+    document.getElementById(from).classList.remove("active");
+    document.getElementById(to).classList.add("active");
+}
+
+// NO button runs away 😂
+let noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random()*window.innerWidth + "px";
+    noBtn.style.top = Math.random()*window.innerHeight + "px";
+});
+
+// Loading
+function loading() {
+    switchPage("page2", "loadingPage");
+
+    setTimeout(() => {
+        switchPage("loadingPage", "page3");
+        startConfetti();
+        showMessage();
+        hearts();
+        startPhotoMagic();
+    }, 2000);
+}
+
+// Message typing
+let msg = `You are literally one of my favorite humans ever 😭💖 Life is better with you. I hope your day is full of chaos, laughter and cake 🍰😂 Stay amazing, stay YOU 💕
+Okay… so if you’re reading this, it means you actually made it all the way here 😌✨
+
+First of all… happy birthday.
+
+I know this is probably not what you expected 😅 but then again… I’ve never really been the predictable type.
+
+I thought about just sending a simple message…
+but that didn’t feel like enough.
+
+Not for someone who was once such a big part of my life.
+
+So I did something extra.
+Something a little loud, a little dramatic… very me 💖
+
+Because no matter where we are now…
+I can’t ignore what we had.
+
+You were important to me.
+You are important to me in a different way now.
+
+And even though things changed,
+and life moved the way it did…
+
+I still genuinely hope you’re okay.
+I hope you’re happy.
+I hope life is being kind to you.
+
+There are memories I’ll always carry with me…
+the good, the messy, the real.
+
+And today isn’t about the past in a sad way—
+it’s about appreciating that it happened at all.
+
+So this is me,
+just taking a moment to say:
+
+Happy birthday, Thandulwazi 🎂✨
+
+I hope this year brings you growth,
+peace,
+and everything you deserve.
+
+And maybe… just maybe…
+this little surprise made you smile 😌💖
+`;
+let j = 0;
+
+function showMessage() {
+    function typeMsg() {
+        if (j < msg.length) {
+            document.getElementById("message").innerHTML += msg.charAt(j);
+            j++;
+            setTimeout(typeMsg, 40);
+        }
+    }
+    typeMsg();
+}
+
+// Funny
+function funny() {
+    document.getElementById("extra").innerHTML =
+    "😂 I told you not to click it! Now you owe me food AND cake 😌🍰, Also you better fulfill your promise that you made about showing me 'THAT' PLACE!";
+}
+
+// Hearts
+function hearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random()*100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+
+// Confetti
+function startConfetti() {
+    for (let i = 0; i < 100; i++) {
+        let conf = document.createElement("div");
+        conf.style.position = "absolute";
+        conf.style.width = "10px";
+        conf.style.height = "10px";
+        conf.style.background = "white";
+        conf.style.left = Math.random()*100 + "vw";
+        conf.style.top = Math.random()*100 + "vh";
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 3000);
+    }
+}
+
+// MAGIC PHOTO SHOW ✨
+let images = [
+"pic1.jpg.jpg","pic9.jpg.jpg","pic3.jpg.jpg","pic4.jpg.jpg",
+"pic5.jpg.jpg","pic6.jpg.jpg","pic7.jpg.jpg","pic8.jpg.jpg",
+"pic19.jpg.jpg","pic10.jpg.jpg","pic11.jpg.jpg","pic12.jpg.jpg",
+"pic13.jpg.jpg","pic14.jpg.jpg","pic15.jpg.jpg","pic16.jpg.jpg",
+"pic17.jpg.jpg","pic18.jpg.jpg"
+];
+
+function startPhotoMagic() {
+    let container = document.getElementById("photoMagic");
+
+    images.forEach((src, index) => {
+        setTimeout(() => {
+            let img = document.createElement("img");
+            img.src = src;
+            img.style.left = Math.random()*90 + "vw";
+            img.style.animationDuration = (8 + Math.random()*5) + "s";
+            container.appendChild(img);
+        }, index * 400);
+    });
+}
+</script>
+
+</body>
+</html>
